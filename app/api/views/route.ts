@@ -1,3 +1,4 @@
+import { userAgent } from "next/server";
 import { homeViews } from "@/lib/view-counter";
 
 export const runtime = "nodejs";
@@ -20,6 +21,11 @@ export async function POST(request: Request) {
   if (request.headers.get("x-view-counter") !== "1" ||
       (origin && origin !== new URL(request.url).origin)) {
     return json({ error: "Forbidden" }, 403);
+  }
+  // Automated previews may execute JavaScript just like a browser.
+  const ua = request.headers.get("user-agent") ?? "";
+  if (!ua.trim() || /headless|phantomjs|lighthouse|prerender|screenshot|crawler|spider|bot\b/i.test(ua) || userAgent(request).isBot) {
+    return GET();
   }
   let visitId: unknown;
   try {

@@ -7,10 +7,15 @@ import { Eye } from "lucide-react";
 // A retry of the same request ID is also deduplicated atomically by Redis.
 let viewRequest: Promise<number> | undefined;
 function loadViews() {
-  return viewRequest ??= fetch("/api/views", {
+  if (viewRequest) return viewRequest;
+  // WebDriver sessions can present a normal browser user agent.
+  const options: RequestInit = navigator.webdriver ? { method: "GET" } : {
     method: "POST",
     headers: { "Content-Type": "application/json", "X-View-Counter": "1" },
     body: JSON.stringify({ visitId: crypto.randomUUID() }),
+  };
+  return viewRequest = fetch("/api/views", {
+    ...options,
     cache: "no-store",
     credentials: "same-origin",
   }).then(async response => {
