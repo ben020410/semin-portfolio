@@ -1,4 +1,5 @@
 export type Project = {
+    kind?: "research";
     detailImage?: string;
     detailAlt?: string;
     media?: { src: string; alt: string; caption: string; section: "method" | "results"; photo?: boolean }[];
@@ -42,7 +43,12 @@ export type Project = {
         href: string;
     }[];
 };
-export const projects: Project[] = [
+type CampusProject = Pick<Project,
+    "slug" | "completedMonth" | "title" | "fullTitle" | "category" | "year" |
+    "period" | "venue" | "role" | "summary" | "image" | "imageAlt" | "tags" | "contribution" | "outcome" | "resultLabel"
+> & { kind: "campus" };
+export type ProjectEntry = Project | CampusProject;
+export const projects: ProjectEntry[] = [
   {
     "slug": "zero-shot-navigation",
     "completedMonth": "2026-02",
@@ -207,6 +213,25 @@ export const projects: Project[] = [
         "section": "results"
       }
     ]
+  },
+  {
+    kind: "campus",
+    outcome: "154 visits included time in the 3D world",
+    resultLabel: "305 visits in total · Nov 16 – Dec 18, 2026",
+    slug: "3nu",
+    completedMonth: "2026-12",
+    title: "3NU · A walk around SNU",
+    fullTitle: "3NU — A walk around Seoul National University",
+    category: "Data & Software",
+    year: "2026",
+    period: "Nov – Dec 2026",
+    venue: "Independent project",
+    role: "Designer & developer",
+    summary: "I recreated Seoul National University’s Gwanak campus in 3D so anyone can explore it from home, even if they can’t visit in person.",
+    image: "/images/3nu/arts.png",
+    imageAlt: "The arts district, tree-lined paths and surrounding buildings on the 3D Gwanak campus",
+    tags: ["3D campus", "Babylon.js", "WebSocket", "JavaScript", "SQLite", "쓰리뉴", "서울대학교", "SNU", "campus tour"],
+    contribution: "I matched buildings and paths to campus maps, designed a guided bus tour and ran the multiplayer service."
   },
   {
     "slug": "vpp-v2g",

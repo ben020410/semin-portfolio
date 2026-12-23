@@ -85,3 +85,72 @@
 .project-sidebar .context-award {
   margin: 0;
 }
+/* 3NU uses an illustrated case study in place of the research tabs. */
+.recent-projects { container-type: inline-size; }
+.recent-image { height: clamp(226px, 64cqw, 356px); }
+.recent-image[href="/projects/3nu"] { padding: 0; background: #101e2a; }
+.recent-image[href="/projects/3nu"] img { object-fit: cover; object-position: center 50%; }
+.campus-intro,.campus-section,.campus-credit {
+  display: grid;
+  align-items: center;
+  gap: clamp(36px, 5vw, 80px);
+  grid-template-columns: 1fr 1.16fr;
+}
+.campus-story h2 { font-size: clamp(29px,3vw,40px); text-wrap: balance; }
+.campus-story p:not(.eyebrow) {
+  margin-top: 17px; line-height: 1.7; color: var(--muted-foreground); text-wrap: pretty;
+}
+.campus-story strong { color: var(--foreground); font-weight: 600; }
+.campus-story .eyebrow { color: var(--primary); margin-bottom: 16px; }
+.campus-intro { grid-template-columns: .77fr 1.23fr; padding: 20px 0 64px; }
+.campus-intro h1 { font-size: clamp(74px,7.5vw,106px); margin-bottom: 12px; line-height: 1; }
+.campus-intro h1 span { color: var(--primary); }
+.campus-intro h2 { font-size: clamp(25px,2.2vw,32px); }
+.campus-intro .button { margin-top: 24px; gap: 14px; }
+.campus-gallery img,.campus-pair img,.campus-pair video,.campus-walk img {
+  width: 100%; border-radius: 10px; height: auto;
+}
+.campus-gallery img { aspect-ratio: 3/2; object-fit: cover; }
+.campus-story figcaption { color: var(--muted-foreground); font-size: 13px; margin-top: 10px; }
+.campus-gallery figcaption,.campus-gallery figcaption span { display: flex; gap: 8px; align-items: center; }
+.campus-gallery figcaption span { flex: 1; gap: 16px; }
+.campus-gallery figcaption b { font: 12px ui-monospace,monospace; white-space: nowrap; color: var(--primary); }
+.campus-gallery button { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--border); background: var(--card); color: var(--foreground); border-radius: 50%; }
+.campus-gallery button:hover { background: var(--accent); }
+.campus-section,.campus-credit { border-top: 1px solid var(--border); padding: clamp(48px,5vw,74px) 0; }
+.campus-pair { width: 100%; max-width: 472px; justify-self: center; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5%; }
+.campus-pair img,.campus-pair video { border: 1px solid var(--border); }
+.campus-pair video { aspect-ratio: 9/16; background: #101e2a; }
+.campus-pair figcaption { text-align: center; }
+.campus-bus { grid-template-columns: 1.22fr 1fr; }
+.campus-story p.campus-note { font-size: 13px; }
+.campus-credit { grid-template-columns: 1fr 2fr; align-items: start; padding-bottom: 12px; }
+.campus-credit h2 { font-size: 26px; }
+.campus-story .campus-credit p { margin-top: 0; }
+@media(max-width:900px) {
+  .campus-intro,.campus-section,.campus-credit { grid-template-columns: 1fr; }
+  .campus-intro { padding: 0 0 30px; gap: 28px; }
+  .campus-section { gap: 28px; padding-block: 40px; }
+  .campus-credit { gap: 12px; }
+  .campus-pair figcaption { font-size: 12px; }
+  .campus-gallery figcaption span { gap: 10px; font-size: 12px; }
+}
+.project-visual[href="/projects/3nu"] img { object-position: 50% 62%; }
+.campus-walk { position: relative; padding: 5% 16% 5% 0; }
+.campus-walk img:nth-child(2) {
+  position: absolute; width: 30%; right: 0; top: 47%;
+  transform: translateY(-50%); border: 4px solid var(--card); border-radius: 16px;
+  box-shadow: 0 10px 26px #00163326;
+}
+.campus-walk figcaption { max-width: 82%; }
+.tour-scenes { grid-area: 1/1; }
+.tour-scenes .campus-pair { margin: auto; max-width: 418px; }
+.tour-scenes img { aspect-ratio: 9/18; object-fit: contain; background: var(--soft); }
+.tour-options { display: flex; width: fit-content; margin: 20px auto 0; border: 1px solid var(--border); border-radius: 24px; padding: 3px; }
+.tour-options button { border-radius: 20px; padding: 9px 17px; font-size: 14px; color: var(--muted-foreground); }
+.tour-options button[aria-pressed=true] { background: var(--foreground); color: var(--background); }
+@media(max-width:900px) {
+  .tour-scenes { grid-area: auto; }
+  .campus-walk { padding-bottom: 0; }
+  .campus-walk img:nth-child(2) { top: 44%; }
+}
