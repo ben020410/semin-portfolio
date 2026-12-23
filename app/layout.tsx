@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import "./globals.css";
 import { SiteShell } from "@/components/site-shell";
@@ -41,7 +42,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased"><SiteShell>{children}</SiteShell></body>
+      <body className="antialiased">
+        <SiteShell>{children}</SiteShell>
+        {process.env.VERCEL_ENV === "production" && <Analytics />}
+      </body>
     </html>
   );
 }
