@@ -9,6 +9,9 @@ function json(data: object, status = 200) {
 }
 
 export async function GET() {
+  if (process.env.VERCEL_ENV !== "production" && process.env.LOCAL_VIEW_SNAPSHOT) {
+    return json({ views: Number(process.env.LOCAL_VIEW_SNAPSHOT) });
+  }
   try {
     return json({ views: await homeViews() });
   } catch {
@@ -21,6 +24,11 @@ export async function POST(request: Request) {
   if (request.headers.get("x-view-counter") !== "1" ||
       (origin && origin !== new URL(request.url).origin)) {
     return json({ error: "Forbidden" }, 403);
+  }
+  if (process.env.VERCEL_ENV !== "production" ||
+      /(?:^|;\s*)semin_excluded=1(?:;|$)/.test(request.headers.get("cookie") ?? "") ||
+      /prefetch|prerender/i.test([request.headers.get("purpose"),request.headers.get("sec-purpose")].join(" "))) {
+    return GET();
   }
   // Automated previews may execute JavaScript just like a browser.
   const ua = request.headers.get("user-agent") ?? "";
@@ -37,10 +45,7 @@ export async function POST(request: Request) {
     return json({ error: "Invalid visit ID" }, 400);
   }
   try {
-    // Local development and Vercel previews must not inflate the live count.
-    const countVisit = process.env.VERCEL_ENV === "production" ||
-      (!process.env.VERCEL_ENV && process.env.NODE_ENV === "production");
-    return json({ views: await homeViews(countVisit ? visitId : undefined) });
+    return json({ views: await homeViews(visitId) });
   } catch {
     return json({ error: "View count is temporarily unavailable" }, 503);
   }

@@ -48,6 +48,8 @@ type CampusProject = Pick<Project,
     "period" | "venue" | "role" | "summary" | "image" | "imageAlt" | "tags" | "contribution" | "outcome" | "resultLabel"
 > & { kind: "campus" };
 export type ProjectEntry = Project | CampusProject;
+export const campusSnapshot = 308; // Public browser count, Dec 24, 2026
+export const campusName = "SNU 3D Campus Explorer";
 export const projects: ProjectEntry[] = [
   {
     "slug": "zero-shot-navigation",
@@ -216,21 +218,21 @@ export const projects: ProjectEntry[] = [
   },
   {
     kind: "campus",
-    outcome: "154 visits included time in the 3D world",
-    resultLabel: "305 visits in total · Nov 16 – Dec 18, 2026",
+    outcome: String(campusSnapshot) + " visitors",
+    resultLabel: "Since November 16, 2026",
     slug: "3nu",
     completedMonth: "2026-12",
-    title: "3NU · A walk around SNU",
-    fullTitle: "3NU — A walk around Seoul National University",
+    title: "3NU · " + campusName,
+    fullTitle: "3NU — Seoul National University 3D Campus Explorer",
     category: "Data & Software",
     year: "2026",
     period: "Nov – Dec 2026",
     venue: "Independent project",
     role: "Designer & developer",
     summary: "I recreated Seoul National University’s Gwanak campus in 3D so anyone can explore it from home, even if they can’t visit in person.",
-    image: "/images/3nu/arts.png",
-    imageAlt: "The arts district, tree-lined paths and surrounding buildings on the 3D Gwanak campus",
-    tags: ["3D campus", "Babylon.js", "WebSocket", "JavaScript", "SQLite", "쓰리뉴", "서울대학교", "SNU", "campus tour"],
+    image: "/images/3nu/gate-hd.webp",
+    imageAlt: "The main gate plaza at Seoul National University in daylight",
+    tags: ["3D campus", "Babylon.js", "WebSocket", "JavaScript", "Cloudflare", "SQLite", "쓰리뉴", "서울대학교 3D 캠퍼스 익스플로러", "서울대학교", "SNU", "campus tour"],
     contribution: "I matched buildings and paths to campus maps, designed a guided bus tour and ran the multiplayer service."
   },
   {

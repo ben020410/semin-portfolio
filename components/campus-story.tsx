@@ -1,3 +1,5 @@
+import { campusName } from "@/lib/projects";
+import { CampusVisitors } from "./campus-visitors";
 import type { ProjectEntry } from "@/lib/projects";
 import { CampusGallery, TourScenes } from "./campus-gallery";
 import { ArrowUpRight } from "lucide-react";
@@ -9,9 +11,10 @@ export function CampusStory({ project, next }: { project: ProjectEntry; next: Pr
       <div>
         <p className="eyebrow">Independent project / {project.period}</p>
         <h1>3NU<span>.</span></h1>
-        <h2>A walk around Seoul National University</h2>
+        <h2>{campusName}</h2>
         <p>{project.summary}</p>
-        <a className="button primary" href="https://3nu.vercel.app/" target="_blank" rel="noopener noreferrer">Visit 3NU <ArrowUpRight size={17}/></a>
+        <div className="campus-actions"><a className="button primary" href="https://3nu.vercel.app/" target="_blank" rel="noopener noreferrer">Explore 3NU <ArrowUpRight size={17}/></a>
+          <a className="inline-link" href="https://github.com/ben020410/3nu" target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={16}/></a></div>
       </div>
       <CampusGallery/>
     </header>
@@ -19,7 +22,7 @@ export function CampusStory({ project, next }: { project: ProjectEntry; next: Pr
     <section className="campus-section">
       <div>
         <p className="eyebrow">Recreating Gwanak campus</p>
-        <h2>What does it feel like to walk around SNU?</h2>
+        <h2>Exploring Gwanak from home</h2>
         <p>I wanted someone who had never been to Seoul to get a feel for the campus, from the hills behind the library to the steps outside the Student Center.</p>
         <p>I used OpenStreetMap data and university maps to place the buildings and connect the paths. Then I walked the routes in 3NU to check what a visitor would actually see.</p>
         <p>At the Student Center, for example, the first route ended at a blank corner. I moved the arrival point to the main doors at the top of the stairs, where you’d meet a friend.</p>
@@ -46,9 +49,9 @@ export function CampusStory({ project, next }: { project: ProjectEntry; next: Pr
       <div>
         <p className="eyebrow">Launch / 2026</p>
         <h2>What happened after launch?</h2>
-        <p>Between November 16 and December 18, people started exploring on <strong>154 of 305 visits</strong>. Those visits averaged <strong>3 minutes and 30 seconds</strong> of activity after entry.</p>
+        <p>Since November 16, 2026, 3NU has welcomed <strong><CampusVisitors/></strong> to the virtual campus.</p>
         <p>I also made short videos about campus life. In one, I asked people to guess the distance around campus before tracing the route in 3NU. That quiz drew <strong>8,106 views and 253 shares</strong> on Instagram without paid promotion.</p>
-        <p className="campus-note">The site counts a new visit after 30 minutes of inactivity. Instagram views are counted separately.</p>
+        <p className="campus-note">3NU counts each browser once. Instagram views are tracked separately.</p>
       </div>
       <div className="campus-pair">
         {(["tour", "quiz"] as const).map(key => <figure key={key}>
@@ -59,7 +62,7 @@ export function CampusStory({ project, next }: { project: ProjectEntry; next: Pr
     </section>
     <aside className="campus-credit">
       <h2>Building 3NU</h2>
-      <p>I designed, built and ran 3NU as an independent, unofficial campus guide. I used AI tools to help write code, make 3D assets and test routes. Babylon.js renders the campus in the browser. A Node.js server keeps nearby players in sync over WebSocket, so visitors can explore together.</p>
+      <p>I designed and built 3NU as an independent, unofficial 3D explorer for SNU’s Gwanak campus. I used AI tools to help write code, make 3D assets and test routes. Babylon.js renders the campus in the browser. Cloudflare Durable Objects keep nearby players in sync over WebSockets, so visitors can explore together.</p>
     </aside>
     <div className="next-project"><div><span>NEXT PROJECT</span><strong>{next.title}</strong></div><a className="inline-link" href={"/projects/"+next.slug}>Explore project</a></div>
   </main>;

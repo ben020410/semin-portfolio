@@ -3,11 +3,13 @@ import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { Search, Moon, Sun, CodeXml, Mail, Menu, X } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { trackActivity } from "@/lib/browser-visit";
 import { projects } from "@/lib/projects";
 export function SiteShell({ children }: {
     children: React.ReactNode;
 }) {
     const pathname = usePathname();
+    useEffect(trackActivity, [pathname]);
     const [menu, setMenu] = useState(false), [search, setSearch] = useState(false), [query, setQuery] = useState(""), [dark, setDark] = useState(false);
     useEffect(() => { const saved = localStorage.getItem("semin-theme"); const d = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches; setDark(d); document.documentElement.dataset.theme = d ? "dark" : "light"; }, []);
     useEffect(() => { setMenu(false); setSearch(false); }, [pathname]);
