@@ -31,7 +31,14 @@ export function RecentProjects({ projects }: { projects: Project[] }) {
     <div className="figure-top"><span>RECENT PROJECTS</span><span>{String(index + 1).padStart(2, "0")} / {String(recent.length).padStart(2, "0")}</span></div>
     <div className="recent-slide" role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${recent.length}`}>
       <a href={`/projects/${p.slug}`} className="recent-image project-cover" data-cover={p.slug} aria-label={`View ${p.title}`}><img key={p.slug} src={p.image} alt={p.imageAlt} width="944" height="502" fetchPriority={index === 0 ? "high" : "auto"}/></a>
-      <div className="recent-caption"><div aria-live={running ? "off" : "polite"} aria-atomic="true"><strong>{p.title}</strong><p>{p.venue} · {p.year}</p></div><a href={`/projects/${p.slug}`} className="figure-link">View project</a></div>
+      <div className="recent-caption"><div aria-live={running ? "off" : "polite"} aria-atomic="true">
+        {recent.map(item => (
+          <div key={item.slug} aria-hidden={item.slug !== p.slug}>
+            <strong>{item.title}</strong>
+            <p>{item.venue} · {item.year}</p>
+          </div>
+        ))}
+      </div><a href={`/projects/${p.slug}`} className="figure-link">View project</a></div>
     </div>
     <div className="recent-controls"><div className="recent-dots" aria-label="Choose a project">{recent.map((item, i) => <button key={item.slug} aria-label={`Show ${item.title}`} aria-current={i === index ? "true" : undefined} onClick={() => { setRunning(false); setIndex(i); }}><span/></button>)}</div><div className="recent-buttons"><button aria-label="Previous project" onClick={() => change(-1)}><ChevronLeft size={18}/></button><button className="rotation-toggle" aria-label={running ? "Pause slideshow" : "Play slideshow"} onClick={() => setRunning(r => !r)}>{running ? <Pause size={16}/> : <Play size={16}/>}</button><button aria-label="Next project" onClick={() => change(1)}><ChevronRight size={18}/></button></div></div>
   </section>;
